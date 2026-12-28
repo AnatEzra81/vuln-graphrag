@@ -1,0 +1,23 @@
+services:
+  db:
+    # Postgres 18 with the pgvector extension files included.
+    image: pgvector/pgvector:1.0.0-pg18-trixie
+    environment:
+      POSTGRES_USER: ${PGUSER:?copy .env.example to .env}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?copy .env.example to .env}
+      POSTGRES_DB: ${PGDATABASE:?copy .env.example to .env}
+    ports:
+      # Reachable only from this computer, not from the network.
+      - "127.0.0.1:${PGPORT:-5432}:5432"
+    volumes:
+      # Postgres 18 images keep data in a subfolder of this path.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # Checks over TCP because the server that runs during first-time setup only uses a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:
