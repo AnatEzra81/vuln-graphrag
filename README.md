@@ -1,6 +1,6 @@
 # vuln-graphrag
 
-A learning project that builds a GraphRAG system over public vulnerability data from [OSV](https://osv.dev), starting with the PyPI ecosystem.
+A GraphRAG system over public vulnerability data from [OSV](https://osv.dev), starting with the PyPI ecosystem.
 
 The goal is to answer questions such as:
 
@@ -10,7 +10,7 @@ The goal is to answer questions such as:
 
 ## Status
 
-The repository structure is in place. Nothing is ingested or searchable yet.
+The repository structure is in place. Nothing is ingested or searchable yet, and each folder below describes what it will hold.
 
 ## Setup
 
@@ -29,9 +29,9 @@ uv run python -c "import ingest, retrieval, graph, agent, eval; print('Setup wor
 | --- | --- |
 | `src/ingest/` | Download OSV data, parse it, chunk it and create embeddings |
 | `src/retrieval/` | Vector search, hybrid search and reranking |
-| `src/graph/` | Neo4j schema, loading and Cypher queries (from week 2) |
-| `src/agent/` | LangGraph agent (from week 4) |
-| `src/eval/` | Golden question set and quality metrics (from day 4) |
+| `src/graph/` | Neo4j schema, loading and Cypher queries |
+| `src/agent/` | LangGraph agent |
+| `src/eval/` | Golden question set and quality metrics |
 | `notebooks/` | Exploration only |
 | `data/` | Downloaded data, not stored in git |
 

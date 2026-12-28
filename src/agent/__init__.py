@@ -1,1 +1,1 @@
-"""LangGraph agent (from week 4)."""
+"""LangGraph agent."""

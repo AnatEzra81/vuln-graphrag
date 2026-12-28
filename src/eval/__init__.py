@@ -1,1 +1,1 @@
-"""Golden question set and quality metrics (from day 4)."""
+"""Golden question set and quality metrics."""
