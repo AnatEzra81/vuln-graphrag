@@ -1,0 +1,23 @@
+# Downloaded data: large, and can be downloaded again
+/data/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/dist/
+/build/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Operating system and editors
+.DS_Store
+.idea/
+.vscode/
